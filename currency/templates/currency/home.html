@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Valyuta Konvertori</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<style>
+    :root {
+        --bank-blue: #005baa;
+        --bank-dark-blue: #003d7a;
+        --bank-gold: #ffd700;
+        --bank-light: #f5f8fa;
+        --bank-gray: #6c757d;
+        --bank-dark: #343a40;
+        --bank-success: #28a745;
+        --bank-warning: #ffc107;
+        --bank-danger: #dc3545;
+        --border-radius: 4px;
+        --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        --transition: all 0.2s ease;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        background-color: #f0f2f5;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        color: var(--bank-dark);
+    }
+
+    .bank-container {
+        width: 100%;
+        max-width: 600px;
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        overflow: hidden;
+    }
+
+    .bank-header {
+        background: var(--bank-blue);
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 4px solid var(--bank-gold);
+    }
+
+    .bank-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .bank-logo-icon {
+        font-size: 24px;
+        color: var(--bank-gold);
+    }
+
+    .bank-title {
+        font-size: 20px;
+        font-weight: 500;
+    }
+
+    .bank-refresh {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        padding: 8px 12px;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        transition: var(--transition);
+    }
+
+    .bank-refresh:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .bank-body {
+        padding: 20px;
+    }
+
+    .bank-rate-info {
+        display: flex;
+        justify-content: space-between;
+        background: var(--bank-light);
+        padding: 12px 15px;
+        border-radius: var(--border-radius);
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .bank-rate-value {
+        font-weight: 500;
+        color: var(--bank-blue);
+    }
+
+    .bank-converter {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: var(--border-radius);
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .bank-converter-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .bank-converter-title {
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--bank-blue);
+    }
+
+    .bank-converter-date {
+        font-size: 13px;
+        color: var(--bank-gray);
+    }
+
+    .bank-input-group {
+        margin-bottom: 15px;
+    }
+
+    .bank-input-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: var(--bank-dark);
+        font-weight: 500;
+    }
+
+    .bank-input-row {
+        display: flex;
+        border: 1px solid #ddd;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+    }
+
+    .bank-currency-select {
+        width: 120px;
+        border: none;
+        border-right: 1px solid #ddd;
+        padding: 12px;
+        background: var(--bank-light);
+        font-weight: 500;
+        outline: none;
+    }
+
+    .bank-currency-input {
+        flex: 1;
+        border: none;
+        padding: 12px;
+        font-size: 16px;
+        outline: none;
+    }
+
+    .bank-result {
+        background: var(--bank-light);
+        padding: 20px;
+        border-radius: var(--border-radius);
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .bank-result-title {
+        font-size: 14px;
+        color: var(--bank-gray);
+        margin-bottom: 10px;
+    }
+
+    .bank-result-value {
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--bank-blue);
+        margin-bottom: 5px;
+    }
+
+    .bank-result-details {
+        font-size: 13px;
+        color: var(--bank-gray);
+    }
+
+    .bank-history {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: var(--border-radius);
+        padding: 20px;
+    }
+
+    .bank-history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .bank-history-title {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--bank-blue);
+    }
+
+    .bank-history-clear {
+        background: none;
+        border: none;
+        color: var(--bank-gray);
+        font-size: 13px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .bank-history-list {
+        max-height: 200px;
+        overflow-y: auto;
+    }
+
+    .bank-history-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .bank-history-item:last-child {
+        border-bottom: none;
+    }
+
+    .bank-history-amount {
+        font-weight: 500;
+    }
+
+    .bank-history-time {
+        font-size: 12px;
+        color: var(--bank-gray);
+    }
+
+    .bank-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .bank-btn {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: var(--border-radius);
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .bank-btn-primary {
+        background: var(--bank-blue);
+        color: white;
+    }
+
+    .bank-btn-primary:hover {
+        background: var(--bank-dark-blue);
+    }
+
+    .bank-btn-secondary {
+        background: white;
+        color: var(--bank-blue);
+        border: 1px solid var(--bank-blue);
+    }
+
+    .bank-btn-secondary:hover {
+        background: var(--bank-light);
+    }
+
+    /* Animations */
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .bank-spin {
+        animation: spin 1s linear infinite;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+        .bank-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .bank-input-row {
+            flex-direction: column;
+        }
+        
+        .bank-currency-select {
+            width: 100%;
+            border-right: none;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .bank-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<body>
+    <div class="bank-container">
+        <div class="bank-header">
+            <div class="bank-logo">
+                <i class="fas fa-university bank-logo-icon"></i>
+                <span class="bank-title">BANK VALYUTA KONVERTORI</span>
+            </div>
+            <button class="bank-refresh" id="refresh-rate">
+                <i class="fas fa-sync-alt"></i>
+                Yangilash
+            </button>
+        </div>
+        
+        <div class="bank-body">
+            <div class="bank-rate-info">
+                <span>Joriy kurs:</span>
+                <span class="bank-rate-value">1 USD = <span id="current-rate">12,650.00</span> UZS</span>
+            </div>
+            
+            <div class="bank-converter">
+                <div class="bank-converter-header">
+                    <h3 class="bank-converter-title">Valyuta aylanatirish</h3>
+                    <span class="bank-converter-date" id="current-date"></span>
+                </div>
+                
+                <div class="bank-input-group">
+                    <label class="bank-input-label">Aylanatiriladigan summa</label>
+                    <div class="bank-input-row">
+                        <select class="bank-currency-select" id="from-currency">
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="RUB">RUB</option>
+                        </select>
+                        <input type="number" id="from-amount" class="bank-currency-input" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                </div>
+                
+                <div class="bank-input-group">
+                    <label class="bank-input-label">Natija (UZS)</label>
+                    <div class="bank-input-row">
+                        <div class="bank-currency-select">UZS</div>
+                        <input type="number" id="to-amount" class="bank-currency-input" placeholder="0" readonly>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bank-result" id="result-card">
+                <div class="bank-result-title">Aylanatirish natijasi</div>
+                <div class="bank-result-value" id="result-value">0.00 UZS</div>
+                <div class="bank-result-details">
+                    <span id="rate-details">1 USD = 12,650.00 UZS</span>
+                    <span id="update-time"></span>
+                </div>
+            </div>
+            
+            <div class="bank-history">
+                <div class="bank-history-header">
+                    <h3 class="bank-history-title">
+                        <i class="fas fa-history"></i>
+                        Oxirgi operatsiyalar
+                    </h3>
+                    <button class="bank-history-clear" id="clear-history">
+                        <i class="fas fa-trash-alt"></i>
+                        Tozalash
+                    </button>
+                </div>
+                
+                <div class="bank-history-list" id="history-list">
+                    <!-- Tarix yozuvlari shu yerga keladi -->
+                </div>
+            </div>
+            
+            <div class="bank-actions">
+                <button class="bank-btn bank-btn-primary" id="convert-btn">
+                    <i class="fas fa-exchange-alt"></i>
+                    Aylanatirish
+                </button>
+                <button class="bank-btn bank-btn-secondary" id="clear-btn">
+                    <i class="fas fa-times"></i>
+                    Bekor qilish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elementlari
+            const fromAmount = document.getElementById('from-amount');
+            const toAmount = document.getElementById('to-amount');
+            const fromCurrency = document.getElementById('from-currency');
+            const convertBtn = document.getElementById('convert-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const clearHistoryBtn = document.getElementById('clear-history');
+            const refreshBtn = document.getElementById('refresh-rate');
+            const resultCard = document.getElementById('result-card');
+            const resultValue = document.getElementById('result-value');
+            const rateDetails = document.getElementById('rate-details');
+            const updateTime = document.getElementById('update-time');
+            const currentRateEl = document.getElementById('current-rate');
+            const currentDateEl = document.getElementById('current-date');
+            const historyList = document.getElementById('history-list');
+            
+            // Valyuta kurslari (simulyatsiya)
+            const rates = {
+                USD: 12650,
+                EUR: 13600,
+                RUB: 140
+            };
+            
+            // Tarix
+            let history = JSON.parse(localStorage.getItem('conversionHistory')) || [];
+            
+            // Dastur ishga tushganda
+            initApp();
+            
+            // Dasturni ishga tushirish
+            function initApp() {
+                updateDateTime();
+                renderHistory();
+                setInterval(updateDateTime, 60000); // Har minutda yangilash
+                
+                // Hodisalar
+                fromAmount.addEventListener('input', convertCurrency);
+                fromCurrency.addEventListener('change', convertCurrency);
+                convertBtn.addEventListener('click', convertCurrency);
+                clearBtn.addEventListener('click', clearInputs);
+                clearHistoryBtn.addEventListener('click', clearHistory);
+                refreshBtn.addEventListener('click', refreshRates);
+            }
+            
+            // Valyuta aylanatirish
+            function convertCurrency() {
+                const amount = parseFloat(fromAmount.value);
+                const from = fromCurrency.value;
+                const to = 'UZS'; // Har doim UZS ga aylanatiriladi
+                
+                if (isNaN(amount)) {
+                    toAmount.value = '';
+                    hideResult();
+                    return;
+                }
+                
+                // Kursni olish
+                const rate = rates[from] || 1;
+                const result = amount * rate;
+                
+                // Natijani ko'rsatish
+                toAmount.value = formatNumber(result, 2);
+                showResult(amount, from, to, result);
+                
+                // Tarixga qo'shish
+                if (amount > 0) {
+                    addToHistory(amount, from, to, result);
+                }
+            }
+            
+            // Natijani ko'rsatish
+            function showResult(amount, from, to, result) {
+                if (isNaN(amount) || amount <= 0) {
+                    hideResult();
+                    return;
+                }
+                
+                resultValue.textContent = `${formatNumber(result, 2)} ${to}`;
+                rateDetails.textContent = `1 ${from} = ${formatNumber(rates[from], 2)} ${to}`;
+                
+                resultCard.style.display = 'block';
+            }
+            
+            // Natijani yashirish
+            function hideResult() {
+                resultCard.style.display = 'none';
+            }
+            
+            // Tarixga qo'shish
+            function addToHistory(amount, from, to, result) {
+                const now = new Date();
+                const time = now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+                const date = now.toLocaleDateString('uz-UZ');
+                
+                const historyItem = {
+                    id: Date.now(),
+                    amount,
+                    from,
+                    to,
+                    result,
+                    time,
+                    date
+                };
+                
+                history.unshift(historyItem);
+                
+                // Faqat oxirgi 5 tasini saqlaymiz
+                if (history.length > 5) {
+                    history = history.slice(0, 5);
+                }
+                
+                localStorage.setItem('conversionHistory', JSON.stringify(history));
+                renderHistory();
+            }
+            
+            // Tarixni ko'rsatish
+            function renderHistory() {
+                historyList.innerHTML = '';
+                
+                if (history.length === 0) {
+                    historyList.innerHTML = `
+                        <div style="padding: 20px; text-align: center; color: var(--bank-gray); font-size: 14px;">
+                            <i class="fas fa-info-circle" style="margin-right: 5px;"></i>
+                            Operatsiyalar tarixi mavjud emas
+                        </div>
+                    `;
+                    return;
+                }
+                
+                history.forEach(item => {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'bank-history-item';
+                    historyItem.innerHTML = `
+                        <div>
+                            <div class="bank-history-amount">${formatNumber(item.amount, 2)} ${item.from} → ${formatNumber(item.result, 2)} ${item.to}</div>
+                            <div class="bank-history-time">${item.time} | ${item.date}</div>
+                        </div>
+                        <div>
+                            <i class="fas fa-receipt" style="color: var(--bank-blue);"></i>
+                        </div>
+                    `;
+                    historyList.appendChild(historyItem);
+                });
+            }
+            
+            // Kurslarni yangilash (simulyatsiya)
+            function refreshRates() {
+                // Haqiqiy loyihada bu yerda API so'rovi bo'ladi
+                // Simulyatsiya qilamiz
+                rates.USD = 12500 + Math.random() * 300; // 12500-12800 oralig'ida
+                rates.EUR = rates.USD * 1.08;
+                rates.RUB = rates.USD / 90;
+                
+                currentRateEl.textContent = formatNumber(rates.USD, 2);
+                rateDetails.textContent = `1 ${fromCurrency.value} = ${formatNumber(rates[fromCurrency.value], 2)} UZS`;
+                
+                // Animatsiya
+                refreshBtn.innerHTML = '<i class="fas fa-spinner bank-spin"></i> Yangilanishda...';
+                refreshBtn.disabled = true;
+                
+                setTimeout(() => {
+                    refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Yangilash';
+                    refreshBtn.disabled = false;
+                    showNotification('Kurslar muvaffaqiyatli yangilandi!');
+                    convertCurrency();
+                }, 1500);
+            }
+            
+            // Kirish maydonlarini tozalash
+            function clearInputs() {
+                fromAmount.value = '';
+                toAmount.value = '';
+                hideResult();
+                fromAmount.focus();
+            }
+            
+            // Tarixni tozalash
+            function clearHistory() {
+                history = [];
+                localStorage.setItem('conversionHistory', JSON.stringify(history));
+                renderHistory();
+            }
+            
+            // Sana va vaqtni yangilash
+            function updateDateTime() {
+                const now = new Date();
+                currentDateEl.textContent = now.toLocaleDateString('uz-UZ', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    weekday: 'long'
+                });
+                updateTime.textContent = now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+            }
+            
+            // Raqamlarni formatlash
+            function formatNumber(num, decimals = 0) {
+                if (!num) return '0';
+                return num.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            }
+            
+            // Bildirishnoma
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.style.position = 'fixed';
+                notification.style.bottom = '20px';
+                notification.style.right = '20px';
+                notification.style.backgroundColor = 'var(--bank-blue)';
+                notification.style.color = 'white';
+                notification.style.padding = '12px 20px';
+                notification.style.borderRadius = 'var(--border-radius)';
+                notification.style.boxShadow = 'var(--box-shadow)';
+                notification.style.zIndex = '1000';
+                notification.style.display = 'flex';
+                notification.style.alignItems = 'center';
+                notification.style.gap = '10px';
+                notification.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    ${message}
+                `;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s ease';
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 500);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+
+</html>
